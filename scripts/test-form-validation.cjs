@@ -8,10 +8,10 @@ catch { ({ chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || process.en
 
 const root = path.resolve(__dirname, '..');
 const origin = 'https://asiguraricraiova.ro';
-const pages = ['index.html', 'asigurari.html', 'rca.html', 'rca-in-rate.html', 'contact.html', 'locuinta.html', 'calatorie.html', 'multitravel.html', 'asigurare-viata-karma-buna.html', 'raspundere-civila-profesionala.html', 'asigurare-sanatate-expati.html', 'alatura-te-echipei.html', 'calculator-rca.html'];
+const pages = ['index.html', 'asigurari.html', 'rca.html', 'rca-in-rate.html', 'rca-12-rate-flexipay.html', 'contact.html', 'locuinta.html', 'calatorie.html', 'multitravel.html', 'asigurare-viata-karma-buna.html', 'raspundere-civila-profesionala.html', 'asigurare-sanatate-expati.html', 'alatura-te-echipei.html', 'calculator-rca.html'];
 const evidence = process.env.FORM_VALIDATION_EVIDENCE_DIR;
 if (evidence) fs.mkdirSync(evidence, { recursive: true });
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon', '.jpeg': 'image/jpeg' };
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg' };
 
 async function harness(browser, url, width = 390) {
   const context = await browser.newContext({ viewport: { width, height: 900 } });
@@ -157,7 +157,7 @@ async function noDelivery(h, expectedPosts = 0) {
       await submit(page);
       await page.waitForTimeout(120);
       const handoffs = await page.evaluate(() => window.__handoffs);
-      if (['index.html', 'rca.html', 'rca-in-rate.html', 'contact.html', 'asigurare-sanatate-expati.html', 'alatura-te-echipei.html', 'calculator-rca.html'].includes(file)) {
+      if (['index.html', 'rca.html', 'rca-in-rate.html', 'rca-12-rate-flexipay.html', 'contact.html', 'asigurare-sanatate-expati.html', 'alatura-te-echipei.html', 'calculator-rca.html'].includes(file)) {
         assert.equal(h.posts.length, 1, file + ': valid form reaches simulated processor once');
         assert.deepEqual(await page.locator('form').evaluate(f => [...f.querySelectorAll('input,textarea,select')].map(e => [e.id || e.name, e.value])), valuesBefore, file + ': processor error keeps all values');
       } else {
