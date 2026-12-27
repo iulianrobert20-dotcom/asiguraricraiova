@@ -1,0 +1,215 @@
+/* Landing page for the broker-distributed Hellas FlexiPay x Revolut option.
+   Shared navigation, forms, privacy and analytics stay in the existing site system. */
+body.flexipay-page { margin: 0; --fp-ink: #102a4f; --fp-muted: #49627e; --fp-blue: #0b6fc4; --fp-navy: #103653; --fp-line: #d9e4ef; --fp-sky: #edf5fc; }
+.flexipay-page * { box-sizing: border-box; }
+.flexipay-page main { overflow: clip; }
+.flexipay-page p { margin: 0 0 1rem; }
+.flexipay-page a { text-underline-offset: .2em; }
+.flexipay-page :is(h1,h2,h3) { margin-top: 0; }
+.flexipay-page :is(section[id],div[id]) { scroll-margin-top: 110px; }
+.flexipay-page .fp-wrap { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+.flexipay-page .fp-fallback-nav { display: flex; gap: 24px; align-items: center; padding: 18px 32px; }
+.flexipay-page .fp-fallback-nav a { color: #133b5b; }
+.flexipay-page .fp-fallback-brand { margin-right: auto; font-weight: 750; text-decoration: none; }
+.flexipay-page .fp-fallback-brand span { display: block; font-size: .875rem; font-weight: 400; }
+.flexipay-page .fp-hero { position: relative; padding: 26px 0 0; background: var(--fp-navy); color: #fff; }
+.flexipay-page .fp-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 38px; color: #b6cadd; font-size: .875rem; }
+.flexipay-page .fp-hero .fp-breadcrumb a { color: #c9dfef; text-decoration: none; }
+.flexipay-page .fp-breadcrumb a:hover { text-decoration: underline; }
+.flexipay-page .fp-hero-grid { display: grid; grid-template-columns: 1.03fr 1fr; gap: 52px; align-items: center; padding-bottom: 66px; }
+.flexipay-page .fp-eyebrow { display: flex; align-items: center; gap: 10px; color: #b9d8f0; font-size: .8125rem; font-weight: 700; letter-spacing: .07em; }
+.flexipay-page .fp-eyebrow-line { display: inline-block; height: 2px; width: 28px; background: #83c8ff; }
+.flexipay-page h1 { margin: 21px 0 24px; color: #fff; font-size: clamp(2.6rem, 4.65vw, 4.45rem); line-height: 1.05; letter-spacing: -.055em; font-weight: 750; }
+.flexipay-page h1 span { color: #8dd0ff; }
+.flexipay-page .fp-intro { max-width: 530px; font-size: 1.1875rem; line-height: 1.6; color: #e6eff6; }
+.flexipay-page .fp-intro strong { color: #fff; font-weight: 700; }
+.flexipay-page .fp-hero-detail { max-width: 510px; color: #b9cfdf; font-size: 1rem; line-height: 1.65; }
+.flexipay-page .fp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.flexipay-page .fp-button { display: inline-flex; min-height: 50px; justify-content: center; align-items: center; padding: 14px 21px; border: 1px solid transparent; border-radius: 6px; font: 700 .9375rem/1.35 Arial, sans-serif; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s; }
+.flexipay-page a.fp-button--light { background: #fff; color: #133b5b; }
+.flexipay-page a.fp-button--light:hover { background: #dceeff; }
+.flexipay-page a.fp-button--outline { border-color: #7094b0; color: #fff; background: transparent; }
+.flexipay-page a.fp-button--outline:hover { background: #ffffff10; border-color: #b4cde1; }
+.flexipay-page .fp-button--primary { background: #133b5b; color: #fff; }
+.flexipay-page a.fp-button--primary:hover { background: #174f7b; color: #fff; }
+.flexipay-page .fp-availability { margin: 15px 0 0; color: #b9cfdf; font-size: .875rem; }
+.flexipay-page .fp-hero-visual { position: relative; min-width: 0; padding-bottom: 23px; }
+.flexipay-page .fp-hero-photo { height: 450px; margin: 0; position: relative; border-radius: 10px; overflow: hidden; background: #20445e; }
+.flexipay-page .fp-hero-photo .page-hero__image { display: block; position: static; width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
+.flexipay-page .fp-hero-photo figcaption { position: absolute; top: 14px; right: 14px; padding: 3px 8px; border-radius: 3px; background: #082033b8; color: #fff; font-size: .75rem; }
+.flexipay-page .fp-bonus-badge { position: absolute; left: -26px; bottom: 0; display: flex; align-items: center; gap: 16px; max-width: calc(100% + 15px); padding: 22px 26px; border-radius: 7px; background: #fff; color: #133b5b; box-shadow: 0 12px 30px #001c3330; }
+.flexipay-page .fp-bonus-badge svg { width: 38px; height: 38px; flex-shrink: 0; stroke: #147047; fill: #e5f5ec; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.flexipay-page .fp-bonus-badge span { display: block; color: #567084; font-size: .75rem; font-weight: 700; letter-spacing: .05em; }
+.flexipay-page .fp-bonus-badge strong { display: block; margin: 4px 0; font-size: 1.125rem; line-height: 1.3; }
+.flexipay-page .fp-bonus-badge small { display: block; color: #49627e; font-size: .8125rem; }
+.flexipay-page .fp-hero-points { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 25px 0; border-top: 1px solid #ffffff24; }
+.flexipay-page .fp-hero-points > div { padding-left: 34px; border-left: 1px solid #ffffff24; }
+.flexipay-page .fp-hero-points > div:first-child { padding-left: 0; border-left: 0; }
+.flexipay-page .fp-hero-points strong { display: block; font-size: 1rem; color: #fff; }
+.flexipay-page .fp-hero-points span { display: block; margin-top: 3px; color: #bed0df; font-size: .875rem; }
+.flexipay-page .fp-section-nav { background: #fff; border-bottom: 1px solid var(--fp-line); }
+.flexipay-page .fp-section-nav > div { display: flex; gap: 32px; align-items: center; overflow-x: auto; padding-block: 18px; }
+.flexipay-page .fp-section-nav a { color: #49627e; font-size: .875rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.flexipay-page .fp-section-nav a:hover { color: #0b6fc4; text-decoration: underline; }
+.flexipay-page .fp-section-nav .fp-section-nav-cta { color: #135eac; margin-left: auto; }
+.flexipay-page .fp-section { padding: 86px 0; }
+.flexipay-page .fp-section-heading { display: grid; grid-template-columns: 1.05fr 1fr; gap: 90px; align-items: end; margin-bottom: 44px; }
+.flexipay-page .fp-kicker { margin-bottom: 15px; color: #135eac; font-size: .8125rem; font-weight: 700; letter-spacing: .075em; }
+.flexipay-page h2 { margin-bottom: 20px; font-size: clamp(1.9rem, 3.15vw, 2.8rem); line-height: 1.15; letter-spacing: -.04em; }
+.flexipay-page .fp-section-heading > p { max-width: 490px; margin-bottom: 21px; color: #49627e; font-size: 1.0625rem; line-height: 1.75; }
+.flexipay-page .fp-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; padding: 0; }
+.flexipay-page .fp-steps li { position: relative; padding-top: 5px; }
+.flexipay-page .fp-step-icon { display: flex; width: 56px; height: 56px; align-items: center; justify-content: center; margin-bottom: 22px; border-radius: 50%; background: #edf5fc; }
+.flexipay-page .fp-step-icon svg { width: 28px; height: 28px; fill: none; stroke: #135eac; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.flexipay-page .fp-steps h3 { margin: 0 0 10px; font-size: 1.125rem; }
+.flexipay-page .fp-steps p { color: #49627e; font-size: 1rem; line-height: 1.7; }
+.flexipay-page .fp-inline-note { margin: 30px 0 0; padding-top: 20px; border-top: 1px solid #d9e4ef; color: #49627e; font-size: .875rem; }
+.flexipay-page .fp-assistance { background: #edf5fc; padding: 76px 0; border-block: 1px solid #e0ebf4; }
+.flexipay-page .fp-assistance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+.flexipay-page .fp-assistance-copy > p:not(.fp-kicker) { color: #49627e; font-size: 1.0625rem; line-height: 1.75; }
+.flexipay-page .fp-assistance-copy > p.fp-assistance-small { font-size: .9375rem; }
+.flexipay-page a.fp-text-link { color: #135eac; font-size: .9375rem; font-weight: 700; text-decoration: underline; }
+.flexipay-page .fp-territories { padding: 8px 0 0; }
+.flexipay-page .fp-territory { display: flex; align-items: center; gap: 18px; padding: 20px 0; border-bottom: 1px solid #cbddec; }
+.flexipay-page .fp-territory:first-child { padding-top: 0; }
+.flexipay-page .fp-country { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid #cbdfef; border-radius: 50%; background: #fff; color: #135eac; font-size: .875rem; font-weight: 700; flex-shrink: 0; }
+.flexipay-page .fp-territory h3 { margin: 0 0 3px; font-size: 1.125rem; }
+.flexipay-page .fp-territory p { margin: 0; color: #49627e; font-size: .9375rem; }
+.flexipay-page .fp-territory-tag { margin-left: auto; padding: 4px 10px; border-radius: 4px; background: #dcebf7; color: #235579; font-size: .8125rem; }
+.flexipay-page .fp-territories > p { margin: 18px 0 0; color: #49627e; font-size: .875rem; }
+.flexipay-page .fp-cost-grid { display: grid; grid-template-columns: 1fr .95fr; align-items: center; gap: 110px; }
+.flexipay-page .fp-cost-copy > p:not(.fp-kicker) { color: #49627e; line-height: 1.75; }
+.flexipay-page .fp-payment-note { margin: 25px 0; padding: 0 0 0 18px; border-left: 3px solid #91badb; font-size: .9375rem; color: #49627e; }
+.flexipay-page .fp-payment-note strong { color: #133b5b; }
+.flexipay-page .fp-payment-note p { margin: 7px 0 0; line-height: 1.7; }
+.flexipay-page .fp-example { border: 1px solid #d1e1ee; border-radius: 10px; padding: 30px 34px; box-shadow: 0 12px 35px #0f37530b; }
+.flexipay-page .fp-example-label { color: #49627e; font-size: .75rem; font-weight: 700; letter-spacing: .06em; }
+.flexipay-page .fp-example-monthly { padding: 15px 0 20px; }
+.flexipay-page .fp-example-monthly strong { display: block; color: #133b5b; font-size: clamp(2.8rem, 4.3vw, 3.8rem); letter-spacing: -.06em; line-height: 1.1; }
+.flexipay-page .fp-example-monthly strong span { font-size: 1rem; letter-spacing: 0; font-weight: 400; white-space: nowrap; }
+.flexipay-page .fp-example-monthly p { margin: 9px 0 0; color: #49627e; font-size: .875rem; }
+.flexipay-page .fp-price-lines { margin: 0; padding: 0; }
+.flexipay-page .fp-price-lines > div { display: flex; gap: 16px; justify-content: space-between; padding: 12px 0; border-top: 1px solid #e2eaf1; font-size: .9375rem; }
+.flexipay-page .fp-price-lines dt { color: #49627e; }
+.flexipay-page .fp-price-lines dd { margin: 0; color: #102a4f; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.flexipay-page .fp-price-lines .fp-price-total { padding-top: 17px; margin-top: 6px; border-color: #a7bfd2; font-weight: 700; }
+.flexipay-page .fp-price-total dt { color: #102a4f; }
+.flexipay-page .fp-example-note { margin: 18px 0 22px; color: #49627e; font-size: .8125rem; line-height: 1.65; }
+.flexipay-page .fp-example > .fp-button { width: 100%; }
+.flexipay-page .fp-offer-section { background: #f5f8fc; border-block: 1px solid #e2ebf4; }
+.flexipay-page .fp-offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+.flexipay-page .fp-offer-copy > p:not(.fp-kicker) { max-width: 470px; color: #49627e; font-size: 1.0625rem; }
+.flexipay-page .fp-contact-person { display: flex; align-items: center; gap: 14px; margin: 28px 0 20px; }
+.flexipay-page .fp-person-monogram { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 50%; background: #dbeaf6; color: #133b5b; font-weight: 700; }
+.flexipay-page .fp-contact-person strong { display: block; color: #133b5b; font-size: 1rem; }
+.flexipay-page .fp-contact-person div span { display: block; color: #49627e; font-size: .875rem; }
+.flexipay-page .fp-contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.flexipay-page .fp-contact-links a { color: #135eac; font-size: .9375rem; font-weight: 600; }
+.flexipay-page .fp-contact-links a[href^="tel:"] { color: #133b5b; font-size: 1.7rem; font-weight: 700; letter-spacing: -.03em; text-decoration: none; }
+.flexipay-page .fp-contact-links span { margin-bottom: 12px; color: #49627e; font-size: .875rem; }
+.flexipay-page .fp-offer-copy > p.fp-consultation-note { margin-top: 24px; font-size: .875rem; }
+.flexipay-page .fp-offer-form { background: #fff; padding: 32px; border: 1px solid #d9e4ef; border-radius: 10px; }
+.flexipay-page .fp-offer-form h3 { margin: 0 0 7px; font-size: 1.5rem; letter-spacing: -.025em; }
+.flexipay-page .fp-form-intro { color: #49627e; font-size: .9375rem; }
+.flexipay-page .fp-form-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 25px 0 20px; }
+.flexipay-page .fp-form-fields label { display: block; min-width: 0; font-size: .875rem; font-weight: 700; color: #173756; }
+.flexipay-page .fp-form-fields label span { font-weight: 400; color: #49627e; }
+.flexipay-page .fp-form-fields input { display: block; margin-top: 7px; width: 100%; min-height: 46px; padding: 11px 12px; border: 1px solid #bdccdb; background: #fff; font: 400 1rem Arial, sans-serif; }
+.flexipay-page input::placeholder { color: #60748a; opacity: 1; }
+.flexipay-page .fp-consent { display: flex; gap: 10px; align-items: flex-start; color: #49627e; font-size: .875rem; line-height: 1.6; }
+.flexipay-page .fp-consent input { flex-shrink: 0; width: 18px; height: 18px; margin: 3px 0 0; }
+.flexipay-page .fp-consent a { color: #135eac; }
+.flexipay-page .fp-offer-form button[type="submit"] { width: 100%; margin-top: 20px; font-size: .9375rem; }
+.flexipay-page .fp-form-status { margin-top: 12px; font-size: .9375rem; color: #133b5b; }
+.flexipay-page .fp-form-status:empty { display: none; }
+.flexipay-page .fp-form-privacy { margin: 16px 0 0; color: #49627e; font-size: .8125rem; line-height: 1.65; }
+.flexipay-page .fp-faq-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; }
+.flexipay-page .fp-faq-grid > div:first-child > p:not(.fp-kicker) { color: #49627e; max-width: 330px; }
+.flexipay-page .fp-faq details { border-bottom: 1px solid #d9e4ef; }
+.flexipay-page .fp-faq details:first-child { border-top: 1px solid #d9e4ef; }
+.flexipay-page .fp-faq summary { list-style: none; position: relative; padding: 22px 36px 22px 0; cursor: pointer; color: #173756; font-size: 1rem; font-weight: 700; line-height: 1.55; }
+.flexipay-page .fp-faq summary::-webkit-details-marker { display: none; }
+.flexipay-page .fp-faq summary::after { content: '+'; position: absolute; right: 2px; top: 18px; font-size: 1.5rem; font-weight: 400; color: #135eac; }
+.flexipay-page .fp-faq details[open] summary::after { content: '−'; }
+.flexipay-page .fp-faq details p { margin: -2px 0 22px; color: #49627e; font-size: 1rem; line-height: 1.75; padding-right: 20px; }
+.flexipay-page .fp-resources { background: #f5f8fc; padding: 40px 0; border-top: 1px solid #e2ebf4; }
+.flexipay-page .fp-resources h2 { font-size: 1.125rem; margin-bottom: 18px; letter-spacing: -.015em; }
+.flexipay-page .fp-resource-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.flexipay-page .fp-resource-links a { color: #135eac; font-size: .9375rem; }
+.flexipay-page .fp-source-details { margin-top: 24px; color: #49627e; font-size: .875rem; }
+.flexipay-page .fp-source-details summary { padding: 7px 0; cursor: pointer; }
+.flexipay-page .fp-source-details p { max-width: 950px; margin: 12px 0; }
+.flexipay-page .fp-source-details a { color: #135eac; }
+.flexipay-page .fp-hero :focus-visible { outline-color: #8dd0ff !important; }
+.flexipay-page footer { padding: 22px 32px; background: #fff; text-align: center; font-size: .8125rem; color: #49627e; }
+.flexipay-page footer a { color: #135eac; }
+@media (min-width: 1400px) { .flexipay-page .fp-hero-photo { height: 480px; } }
+@media (max-width: 1100px) {
+  .flexipay-page .fp-wrap { width: calc(100% - 48px); }
+  .flexipay-page .fp-hero-grid { gap: 32px; }
+  .flexipay-page .fp-hero-photo { height: 440px; }
+  .flexipay-page .fp-assistance-grid, .flexipay-page .fp-cost-grid, .flexipay-page .fp-offer-grid, .flexipay-page .fp-faq-grid { gap: 50px; }
+  .flexipay-page .fp-bonus-badge { left: -15px; padding: 18px; }
+  .flexipay-page .fp-actions { gap: 10px; }
+  .flexipay-page .fp-actions .fp-button { padding-inline: 16px; }
+  .flexipay-page .fp-form-fields { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .flexipay-page .fp-wrap { width: calc(100% - 40px); }
+  .flexipay-page :is(section[id],div[id]) { scroll-margin-top: 90px; }
+  .flexipay-page .fp-hero { padding-top: 20px; }
+  .flexipay-page .fp-breadcrumb { margin-bottom: 30px; gap: 8px; font-size: .8125rem; }
+  .flexipay-page .fp-hero-grid { grid-template-columns: 1fr; gap: 32px; padding-bottom: 32px; }
+  .flexipay-page h1 { font-size: clamp(2.6rem, 10.1vw, 4.2rem); margin: 18px 0 22px; }
+  .flexipay-page .fp-eyebrow { font-size: .75rem; }
+  .flexipay-page .fp-intro { font-size: 1.125rem; }
+  .flexipay-page .fp-hero-detail { font-size: 1rem; }
+  .flexipay-page .fp-actions { display: grid; grid-template-columns: 1fr; }
+  .flexipay-page .fp-hero-visual { margin-top: 0; padding-bottom: 25px; }
+  .flexipay-page .fp-hero-photo { height: 310px; }
+  .flexipay-page .fp-bonus-badge { left: 12px; right: 12px; padding: 18px; max-width: none; gap: 12px; }
+  .flexipay-page .fp-bonus-badge strong { font-size: 1rem; }
+  .flexipay-page .fp-bonus-badge span { font-size: .75rem; }
+  .flexipay-page .fp-bonus-badge svg { width: 32px; height: 32px; }
+  .flexipay-page .fp-hero-points { grid-template-columns: 1fr; padding: 12px 0 20px; }
+  .flexipay-page .fp-hero-points > div, .flexipay-page .fp-hero-points > div:first-child { padding: 12px 0; border: 0; }
+  .flexipay-page .fp-hero-points > div + div { border-top: 1px solid #ffffff14; }
+  .flexipay-page .fp-section-nav > div { gap: 24px; }
+  .flexipay-page .fp-section-nav .fp-section-nav-cta { margin-left: 0; }
+  .flexipay-page .fp-section { padding: 54px 0; }
+  .flexipay-page .fp-section-heading, .flexipay-page .fp-assistance-grid, .flexipay-page .fp-cost-grid, .flexipay-page .fp-offer-grid, .flexipay-page .fp-faq-grid { grid-template-columns: 1fr; gap: 28px; }
+  .flexipay-page .fp-section-heading { margin-bottom: 28px; gap: 6px; }
+  .flexipay-page .fp-section-heading > p { margin-bottom: 12px; font-size: 1rem; }
+  .flexipay-page h2 { font-size: 2rem; }
+  .flexipay-page .fp-kicker { font-size: .75rem; }
+  .flexipay-page .fp-steps { grid-template-columns: 1fr 1fr; gap: 22px 24px; }
+  .flexipay-page .fp-steps p { font-size: .9375rem; }
+  .flexipay-page .fp-step-icon { margin-bottom: 16px; }
+  .flexipay-page .fp-assistance { padding: 50px 0; }
+  .flexipay-page .fp-territory { gap: 12px; }
+  .flexipay-page .fp-example { padding: 24px; }
+  .flexipay-page .fp-example-monthly strong { font-size: 3.2rem; }
+  .flexipay-page .fp-offer-form { padding: 24px; }
+  .flexipay-page .fp-form-fields { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .flexipay-page .fp-form-fields label span { display: block; }
+  .flexipay-page .fp-form-fields input { margin-top: 7px; }
+  .flexipay-page .fp-faq-grid { gap: 28px; }
+  .flexipay-page .fp-resources { padding: 32px 0; }
+  .flexipay-page .fp-fallback-nav { gap: 16px; padding: 16px 20px; flex-wrap: wrap; }
+}
+@media (max-width: 400px) {
+  .flexipay-page .fp-wrap { width: calc(100% - 32px); }
+  .flexipay-page .fp-eyebrow { font-size: .75rem; gap: 8px; }
+  .flexipay-page .fp-eyebrow-line { width: 18px; }
+  .flexipay-page .fp-steps, .flexipay-page .fp-form-fields { grid-template-columns: 1fr; }
+  .flexipay-page .fp-hero-photo { height: 270px; }
+  .flexipay-page .fp-territory-tag { padding: 4px 7px; font-size: .75rem; }
+  .flexipay-page .fp-price-lines > div { flex-wrap: wrap; gap: 3px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .flexipay-page * { scroll-behavior: auto !important; transition: none !important; } }
+@media print {
+  .flexipay-page .global-site-header, .flexipay-page .fp-section-nav, .flexipay-page .fp-actions, .flexipay-page .fp-offer-form, .flexipay-page .cookie-consent, .flexipay-page .cookie-settings, .flexipay-page .mobile-contact-bar { display: none !important; }
+  .flexipay-page .fp-hero { background: #fff; color: #133b5b; }
+  .flexipay-page .fp-hero h1, .flexipay-page .fp-hero p, .flexipay-page .fp-hero span, .flexipay-page .fp-hero-points strong { color: #133b5b; }
+  .flexipay-page .fp-section { padding-block: 25px; }
+}

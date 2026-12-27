@@ -13,7 +13,9 @@ const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const canonical = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
 const information = new Set(['/despre.html', '/alatura-te-echipei.html', '/contact.html', '/gdpr.html', '/blog.html']);
-const products = canonical.filter(url => url !== '/' && url !== '/asigurari.html' && !information.has(url) && !url.startsWith('/blog-'));
+// Guides and campaign pages remain canonical click-through targets, but are not additional insurance products.
+const editorialAndCampaignPages = new Set(['/ghid-protectie-locuinta-5-pasi.html', '/rca-12-rate-flexipay.html']);
+const products = canonical.filter(url => url !== '/' && url !== '/asigurari.html' && !information.has(url) && !url.startsWith('/blog-') && !editorialAndCampaignPages.has(url));
 const targets = canonical.filter(url => url !== '/');
 const report = { timestamp: new Date().toISOString(), method: 'Browser network fully intercepted. GET fixtures from local disk; external requests and all non-GET requests aborted. No real Analytics, WhatsApp or form delivery.', canonicalPages: canonical.length, productPages: products.length, runs: [], failures: [] };
 
@@ -214,9 +216,12 @@ async function withoutJavaScript(browser, width) {
 }
 
 (async () => {
-  assert.equal(canonical.length, 49, 'Sitemap scope changed: review this navigation regression test');
+  assert.equal(canonical.length, 51, 'Sitemap scope changed: review this navigation regression test');
   assert.equal(products.length, 36, 'Product directory scope changed: review classification (catalog linked separately)');
   assert(products.includes('/allianz-tiriac-my-home-pad.html'), 'My Home is a product page and must be discoverable in both product directories');
+  for (const url of editorialAndCampaignPages) {
+    assert(targets.includes(url) && !products.includes(url), url + ': canonical landing page must retain click-through coverage outside the product directory');
+  }
   if (output) fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL || 'msedge', headless: true });
   try {
@@ -227,5 +232,5 @@ async function withoutJavaScript(browser, width) {
     if (output) fs.writeFileSync(path.join(output, 'navigation-results.json'), JSON.stringify(report, null, 2));
   }
   assert.deepEqual(report.failures, [], 'Navigation regressions:\n' + report.failures.join('\n'));
-  console.log('Navigation checks passed: 49 canonical pages + 404, 36 product links plus catalog, desktop/mobile click-through, static no-JS home links, long dropdown and overflow at 320/390/1024/1440. All network intercepted.');
+  console.log('Navigation checks passed: 51 canonical pages + 404, 36 product links plus catalog, desktop/mobile click-through, static no-JS home links, long dropdown and overflow at 320/390/1024/1440. All network intercepted.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
