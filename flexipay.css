@@ -33,6 +33,8 @@ body.flexipay-page { margin: 0; --fp-ink: #102a4f; --fp-muted: #49627e; --fp-blu
 .flexipay-page .fp-button--primary { background: #133b5b; color: #fff; }
 .flexipay-page a.fp-button--primary:hover { background: #174f7b; color: #fff; }
 .flexipay-page .fp-availability { margin: 15px 0 0; color: #b9cfdf; font-size: .875rem; }
+.flexipay-page .fp-availability a { color: inherit; text-decoration: underline; }
+.flexipay-page .fp-updated { margin: 8px 0 0; color: #b9cfdf; font-size: .8125rem; }
 .flexipay-page .fp-hero-visual { position: relative; min-width: 0; padding-bottom: 23px; }
 .flexipay-page .fp-hero-photo { height: 450px; margin: 0; position: relative; border-radius: 10px; overflow: hidden; background: #20445e; }
 .flexipay-page .fp-hero-photo .page-hero__image { display: block; position: static; width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
